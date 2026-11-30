@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --clr-primary: hsl(158, 36%, 37%);
+  --clr-cream: hsl(30, 38%, 92%);
+  --clr-very-dark-blue: hsl(212, 21%, 14%);
+  --clr-dark-grayish-cyan: hsl(228, 12%, 48%);
+  --clr-white: hsl(0, 0%, 100%);
+
+  --ff-body-font: "Montserrat", sans-serif;
+  --ff-heading-font: "Fraunces", serif;
+
+  --fw-regular: 500;
+  --fw-bold: 700;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--clr-dark-grayish-cyan);
+  font-size: 14px;
+  font-family: var(--ff-body-font);
+  font-weight: var(--fw-regular);
+  background-color: var(--clr-cream);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product {
+  --product-padding: 20px;
+  background-color: var(--clr-white);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 600px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.product__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product__content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product__category {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: var(--product-padding);
+}
+
+.product__title {
+  font-family: var(--ff-heading-font);
+  font-weight: var(--fw-bold);
+  font-size: 30px;
+  color: var(--clr-very-dark-blue);
+  line-height: 1;
+  margin-bottom: var(--product-padding);
+}
+
+.product-description {
+  line-height: 1.5;
+  margin-bottom: var(--product-padding);
+}
+
+.pruduct__prices {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: var(--product-padding);
+}
+
+.product__price {
+  font-family: var(--ff-heading-font);
+  font-weight: var(--fw-bold);
+  color: var(--clr-primary);
+  font-size: 30px;
+}
+
+.pruduct__button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: var(--clr-primary);
+  color: var(--clr-cream);
+  padding: 16px 24px;
+  border-radius: 8px;
+}
