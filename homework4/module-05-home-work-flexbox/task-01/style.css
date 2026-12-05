@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap");
+:root {
+  --ff-main: "League Spartan", sans-serif;
+
+  --clr-primary1: hsl(300, 43%, 22%);
+  --clr-primary2: hsl(333, 80%, 67%);
+
+  --clr-neutral: hsl(303, 10%, 53%);
+  --clr-neutra2: hsl(300, 24%, 96%);
+  --clr-neutra3: hsl(0, 0%, 100%);
+
+  --fs-main: 15px;
+  --fs-title: 35px;
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --fw-medium: 500;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ff-main);
+  font-size: 15px;
+  background-color: var(--clr-neutra3);
+  color: var(--clr-primary1);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+}
+
+.container {
+  max-width: 1110px;
+  width: 100%;
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 70px;
+}
+
+.main_left {
+  max-width: 445px;
+}
+
+.main_title {
+  font-size: 52px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 1.5;
+  margin-bottom: 24px;
+}
+
+.main_text {
+  color: var(--clr-neutral);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: var(--fw-medium);
+  margin-bottom: 40px;
+}
+.main_right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 540px;
+}
+
+.rating {
+  background-color: var(--clr-neutra2);
+  padding: 18px 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  width: 445px;
+}
+
+.rating_stars {
+  display: flex;
+  gap: 8px;
+}
+
+.rating__text {
+  font-weight: var(--fw-bold);
+  font-size: 16px;
+}
+
+.rating:nth-child(1) {
+  align-self: flex-start;
+}
+
+.rating:nth-child(2) {
+  align-self: center;
+}
+
+.rating:nth-child(3) {
+  align-self: flex-end;
+}
+
+.quotes {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.quote {
+  background-color: var(--clr-primary1);
+  color: var(--clr-neutra3);
+  padding: 40px 32px;
+  border-radius: 8px;
+  flex: 1;
+}
+
+.quote_top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 26px;
+}
+
+.quote__imge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.quote__name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+}
+
+.quote__name span:first-child {
+  font-weight: 700;
+}
+
+.quote__name span:last-child {
+  color: var(--clr-primary2);
+}
+
+.quote__desc {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--clr-neutra3);
+}
+
+.quote:nth-child(2) {
+  margin-top: 16px;
+}
+
+.quote:nth-child(3) {
+  margin-top: 32px;
+}

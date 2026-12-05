@@ -1,0 +1,20 @@
+.gallery {
+}
+
+.image {
+}
+
+.image img {
+}
+
+.image img:hover {
+}
+
+.image:first-child {
+}
+
+.image:nth-child(2n + 1) {
+}
+
+.image:nth-child(4n + 6) {
+}
