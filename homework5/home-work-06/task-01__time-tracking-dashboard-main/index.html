@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Tracking Dashboard</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <section class="profile-card">
+        <div class="profile-top">
+          <img
+            src="./images/image-jeremy.png"
+            alt="Jeremy Robson"
+            class="img"
+          />
+          <div class="profile-info">
+            <p class="report-for">Report for</p>
+            <h1 class="user-name">Jeremy<br />Robson</h1>
+          </div>
+        </div>
+        <nav class="timeframe-nav">
+          <button class="timeframe-btn">Daily</button>
+          <button class="timeframe-btn active">Weekly</button>
+          <button class="timeframe-btn">Monthly</button>
+        </nav>
+      </section>
+
+      <!--  Work -->
+      <article class="activity-card work">
+        <div class="card-content">
+          <header class="card-header">
+            <h2 class="activity-title">Work</h2>
+            <button class="menu-btn" aria-label="Options">•••</button>
+          </header>
+          <div class="card-stats">
+            <p class="current-hours">32hrs</p>
+            <p class="previous-hours">Last Week - 36hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Play -->
+      <article class="activity-card play">
+        <div class="card-content">
+          <header class="card-header">
+            <h2 class="activity-title">Play</h2>
+            <button class="menu-btn" aria-label="Options">•••</button>
+          </header>
+          <div class="card-stats">
+            <p class="current-hours">10hrs</p>
+            <p class="previous-hours">Last Week - 8hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <!--Study -->
+      <article class="activity-card study">
+        <div class="card-content">
+          <header class="card-header">
+            <h2 class="activity-title">Study</h2>
+            <button class="menu-btn" aria-label="Options">•••</button>
+          </header>
+          <div class="card-stats">
+            <p class="current-hours">4hrs</p>
+            <p class="previous-hours">Last Week - 7hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <!--  Exercise -->
+      <article class="activity-card exercise">
+        <div class="card-content">
+          <header class="card-header">
+            <h2 class="activity-title">Exercise</h2>
+            <button class="menu-btn" aria-label="Options">•••</button>
+          </header>
+          <div class="card-stats">
+            <p class="current-hours">4hrs</p>
+            <p class="previous-hours">Last Week - 5hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Social -->
+      <article class="activity-card social">
+        <div class="card-content">
+          <header class="card-header">
+            <h2 class="activity-title">Social</h2>
+            <button class="menu-btn" aria-label="Options">•••</button>
+          </header>
+          <div class="card-stats">
+            <p class="current-hours">5hrs</p>
+            <p class="previous-hours">Last Week - 10hrs</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Self Care -->
+      <article class="activity-card self-care">
+        <div class="card-content">
+          <header class="card-header">
+            <h2 class="activity-title">Self Care</h2>
+            <button class="menu-btn" aria-label="Options">•••</button>
+          </header>
+          <div class="card-stats">
+            <p class="current-hours">2hrs</p>
+            <p class="previous-hours">Last Week - 2hrs</p>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
