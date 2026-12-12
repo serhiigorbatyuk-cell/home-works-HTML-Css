@@ -1,0 +1,87 @@
+* {
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-sizing: border-box;
+}
+
+.wrapper {
+  padding: 100px 10px 40px 10px;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 100vh;
+
+  display: flex;
+  gap: 40px;
+}
+
+/* Властивість animation в CSS дозволяє створювати складні анімаційні ефекти, керуючи різними етапами зміни властивостей елементів. На відміну від transition, яка застосовується до зміни однієї або кількох властивостей протягом певного часу, animation дозволяє створювати анімації з більш складною поведінкою, включаючи кілька етапів та повторення. */
+
+.button {
+  /* Ім'я ключових кадрів (keyframes), що визначають анімацію */
+  animation-name: block-animation;
+
+  /* Тривалість анімації. Вказується в секундах (s) або мілісекундах (ms). */
+  animation-duration: 5s; /* 5s | 5000ms */
+
+  /* Кількість повторень анімації. Може бути числом або ключовим словом infinite для безкінечного повторення. */
+  animation-iteration-count: 3; /* infinite */
+
+  /*  Функція тимчасового інтерполювання, яка визначає темп анімації. Це схоже на transition-timing-function */
+  animation-timing-function: linear; /* linear | ease | ease-in | ease-out | ease-in-out | cubic-bezier(n,n,n,n) */
+
+  /* Визначає напрямок анімації після кожного циклу. Може мати значення: */
+  /* normal - анімація відтворюється від початку до кінця, а потім знову від початку до кінця. */
+  /* alternate - анімація відтворюється від початку до кінця, а потім від кінця до початку. */
+  /* reverse: анімація повторюється у зворотному напрямку. */
+  /* alternate-reverse: анімація повторюється у зворотному напрямку, а потім від початку до кінця. */
+  animation-direction: alternate; /* normal | alternate | reverse | alternate-reverse */
+
+  /* Визначає, як анімація повинна відображатися після завершення. */
+  /* forwards - елемент залишається на останньому кадрі анімації. */
+  /* backwards - елемент відображається на початковому кадрі анімації. */
+  /* both - елемент залишається на останньому кадрі анімації після завершення, але також відображається на початковому кадрі перед початком. */
+  animation-fill-mode: forwards; /* none | forwards | backwards | both */
+
+  /* Визначає, чи має анімація бути відтворена або призупинена. */
+  /* running - анімація відтворюється. */
+  /* paused - анімація призупинена. */
+  animation-play-state: running; /* running | paused */
+}
+
+.block {
+  width: 200px;
+  height: 200px;
+  background-color: red;
+}
+
+.block:hover {
+}
+
+.button-pulse {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color);
+  border-radius: 50%;
+}
+
+.button-pulse::before {
+  content: "";
+}
+
+.button-pulse:hover::before {
+}
+
+.loader {
+  margin: 0 auto;
+  display: inline-flex;
+  gap: 25px;
+}
+
+.loader__dot {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-color: red;
+}

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Створення анімацій.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <header class="header">
+        <div class="header__container">
+          <div class="header__info">
+            <h1 class="header__title">Практична <span>робота</span></h1>
+            <h2 class="header__subtitle">
+              Модуль: Анімація в <span>CSS</span>.
+            </h2>
+          </div>
+          <div class="header__menu menu">
+            <ul class="menu__list">
+              <li class="menu__item"><a href="#task-1">Task-1</a></li>
+              <li class="menu__item"><a href="#task-2">Task-2</a></li>
+              <li class="menu__item"><a href="#task-3">Task-3</a></li>
+              <li class="menu__item"><a href="#task-4">Task-4</a></li>
+              <li class="menu__item"><a href="#task-5">Task-5</a></li>
+              <li class="menu__item"><a href="#task-6">Task-6</a></li>
+              <li class="menu__item"><a href="#task-7">Task-7</a></li>
+              <li class="menu__item"><a href="#task-8">Task-8</a></li>
+              <li class="menu__item"><a href="#task-9">Task-9</a></li>
+              <li class="menu__item"><a href="#task-10">Task-10</a></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <main class="main">
+        <!--TODO Task 1 -->
+        <section id="task-1" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="1">Task 1.</span>
+              <span class="task__text">
+                10 кнопок з різними hover-ефектами. Є 10 кнопок з класами
+                <code>.btn-1</code> … <code>.btn-10</code> — для кожної
+                реалізуйте свій унікальний ефект через <code>transition</code> +
+                <code>:hover</code>.<br /><br />
+                Підказка по ефектах:<br />
+                — <strong>btn-1</strong>: зміна <code>background-color</code> і
+                <code>color</code><br />
+                — <strong>btn-2</strong>: збільшення (<code>scale(1.1)</code>) +
+                <code>box-shadow</code><br />
+                — <strong>btn-3</strong>: нахил (<code>skewX(-12deg)</code>)<br />
+                — <strong>btn-4</strong>: ефект натискання —
+                <code>translateY(4px)</code> + зменшення нижньої тіні<br />
+                — <strong>btn-5</strong>: свічення (<code>box-shadow</code> з
+                кольором)<br />
+                — <strong>btn-6</strong>: легке обертання
+                (<code>rotate(-6deg)</code>)<br />
+                — <strong>btn-7</strong>: розширення по горизонталі
+                (<code>scaleX(1.25)</code>)<br />
+                — <strong>btn-8</strong>: підйом (<code>translateY(-8px)</code>)
+                + тінь<br />
+                — <strong>btn-9</strong>: інверсія кольорів (<code
+                  >filter: invert(1)</code
+                >)<br />
+                — <strong>btn-10</strong>: зміна форми (<code
+                  >border-radius</code
+                >
+                від квадрата до пілюлі)<br /><br />
+                💡
+                <em
+                  ><code>transition</code> завжди задається на самому елементі,
+                  а не на <code>:hover</code> — тоді ефект плавний і при
+                  наведенні, і при відведенні миші.</em
+                >
+              </span>
+            </div>
+            <div class="task__implementation task-1">
+              <!--! Код пишимо тут -->
+              <div class="task-1__buttons">
+                <button class="task-1__btn btn-1">Колір</button>
+                <button class="task-1__btn btn-2">Збільшення</button>
+                <button class="task-1__btn btn-3">Нахил</button>
+                <button class="task-1__btn btn-4">Натискання</button>
+                <button class="task-1__btn btn-5">Свічення</button>
+                <button class="task-1__btn btn-6">Обертання</button>
+                <button class="task-1__btn btn-7">Розширення</button>
+                <button class="task-1__btn btn-8">Підйом</button>
+                <button class="task-1__btn btn-9">Інверсія</button>
+                <button class="task-1__btn btn-10">Форма</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 2 -->
+        <section id="task-2" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="2">Task 2.</span>
+              <span class="task__text">
+                4 картки з різними hover-ефектами. Кожна картка має
+                клас-модифікатор (<code>.card-1</code>…<code>.card-4</code>) —
+                реалізуйте для кожної свій унікальний ефект через
+                <code>transition</code> + <code>:hover</code>.<br /><br />
+                — <strong>card-1</strong>: підйом вгору
+                (<code>translateY(-12px)</code>) + збільшена тінь<br />
+                — <strong>card-2</strong>: збільшення (<code>scale(1.05)</code>)
+                + зміна кольору фону<br />
+                — <strong>card-3</strong>: поворот (<code>rotate(-3deg)</code>)
+                + кольорова рамка<br />
+                — <strong>card-4</strong>: свічення тінню кольору картки (glow
+                effect)<br /><br />
+                💡
+                <em
+                  >Всі картки мають спільну базову стилізацію через
+                  <code>.task-2__card</code>, а ефекти задаються через
+                  модифікатори.</em
+                >
+              </span>
+            </div>
+            <div class="task__implementation task-2">
+              <!--! Код пишимо тут -->
+              <div class="task-2__cards">
+                <div class="task-2__card card-1">
+                  <h3 class="task-2__title">Підйом</h3>
+                  <p class="task-2__text">translateY + box-shadow</p>
+                </div>
+                <div class="task-2__card card-2">
+                  <h3 class="task-2__title">Збільшення</h3>
+                  <p class="task-2__text">scale + background</p>
+                </div>
+                <div class="task-2__card card-3">
+                  <h3 class="task-2__title">Поворот</h3>
+                  <p class="task-2__text">rotate + border</p>
+                </div>
+                <div class="task-2__card card-4">
+                  <h3 class="task-2__title">Свічення</h3>
+                  <p class="task-2__text">glow box-shadow</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 3 -->
+        <section id="task-3" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="3">Task 3.</span>
+              <span class="task__text">
+                9 зображень у сітці 3×3, на кожне з них встановлено різний
+                фільтр через клас-модифікатори. При наведенні фільтр плавно
+                прибирається і зображення показується оригінальним.<br /><br />
+                Фільтри на кожній картинці:<br />
+                — <strong>img-1</strong>: <code>grayscale(100%)</code><br />
+                — <strong>img-2</strong>: <code>sepia(100%)</code><br />
+                — <strong>img-3</strong>: <code>invert(80%)</code><br />
+                — <strong>img-4</strong>: <code>hue-rotate(90deg)</code><br />
+                — <strong>img-5</strong>: <code>blur(4px)</code><br />
+                — <strong>img-6</strong>: <code>brightness(0.4)</code><br />
+                — <strong>img-7</strong>: <code>contrast(200%)</code><br />
+                — <strong>img-8</strong>: <code>saturate(30%)</code><br />
+                — <strong>img-9</strong>:
+                <code>hue-rotate(200deg) saturate(200%)</code><br /><br />
+                💡
+                <em
+                  >Hover: <code>filter: none</code> +
+                  <code>transition: filter 0.4s</code> — при наведенні будь-який
+                  фільтр плавно знімається.</em
+                >
+              </span>
+            </div>
+            <div class="task__implementation task-3">
+              <!--! Код пишимо тут -->
+              <div class="task-3__grid">
+                <img
+                  class="task-3__img img-1"
+                  src="img/task-7/nature1.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-2"
+                  src="img/task-7/nature2.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-3"
+                  src="img/task-7/nature3.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-4"
+                  src="img/task-7/nature4.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-5"
+                  src="img/task-3/natural.webp"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-6"
+                  src="img/task-7/nature1.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-7"
+                  src="img/task-7/nature2.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-8"
+                  src="img/task-7/nature3.jpg"
+                  alt=""
+                />
+                <img
+                  class="task-3__img img-9"
+                  src="img/task-7/nature4.jpg"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 4 -->
+        <section id="task-4" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="4">Task 4.</span>
+              <span class="task__text">
+                6 елементів з різними <code>@keyframes</code> анімаціями. Кожен
+                блок має клас-модифікатор
+                (<code>.el-1</code>…<code>.el-6</code>) — напишіть окремий
+                <code>@keyframes</code> для кожного:<br /><br />
+                — <strong>el-1</strong>: мигання (<code>opacity</code> 1→0,
+                <strong>alternate infinite</strong>)<br />
+                — <strong>el-2</strong>: пульсування (<code>scale</code>
+                1→1.3→1, <strong>infinite</strong>)<br />
+                — <strong>el-3</strong>: обертання (<code>rotate</code>
+                0→360deg, <strong>linear infinite</strong>)<br />
+                — <strong>el-4</strong>: зміна кольору
+                (<code>background-color</code>, 3 відтінки,
+                <strong>infinite</strong>)<br />
+                — <strong>el-5</strong>: рух вліво-вправо
+                (<code>translateX</code>,
+                <strong>alternate infinite</strong>)<br />
+                — <strong>el-6</strong>: зміна форми (<code>border-radius</code>
+                0%→50%→0%, <strong>alternate infinite</strong>)<br /><br />
+                💡
+                <em
+                  >Кожен <code>@keyframes</code> має свою унікальну назву.
+                  Параметри анімації (тривалість, функція, напрямок) задаються
+                  через властивість <code>animation</code>.</em
+                >
+              </span>
+            </div>
+            <div class="task__implementation task-4">
+              <!--! Код пишимо тут -->
+              <div class="task-4__elements">
+                <div class="task-4__el el-1"></div>
+                <div class="task-4__el el-2"></div>
+                <div class="task-4__el el-3"></div>
+                <div class="task-4__el el-4"></div>
+                <div class="task-4__el el-5"></div>
+                <div class="task-4__el el-6"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 5 -->
+        <section id="task-5" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="5">Task 5.</span>
+              <span class="task__text">
+                Спінер завантаження. Є блок <code>.task-5__spinner</code> —
+                зробіть з нього анімований круг-спінер.<br /><br />
+                Задайте блоку:<br />
+                — розміри (наприклад 60×60px)<br />
+                — <code>border-radius: 50%</code> (перетворює квадрат на
+                коло)<br />
+                — <code>border: 6px solid #e0e0e0</code> (сіра рамка по всьому
+                колу)<br />
+                — <code>border-top-color: #e74c3c</code> (тільки верхня сторона
+                — кольорова)<br /><br />
+                Через <code>@keyframes</code> задайте: <strong>0%</strong> →
+                <code>rotate(0deg)</code>, <strong>100%</strong> →
+                <code>rotate(360deg)</code>.<br />
+                Параметри: тривалість <strong>1s</strong>, функція
+                <strong>linear</strong>, повторення <strong>infinite</strong>.
+              </span>
+            </div>
+            <div class="task__implementation task-5">
+              <!--! Код пишимо тут -->
+              <div class="task-5__spinner"></div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 6 -->
+        <section id="task-6" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="6">Task 6.</span>
+              <span class="task__text">
+                Три стрибаючі крапки (loading dots). Є три блоки
+                <code>.task-6__dot</code> всередині контейнера
+                <code>.task-6__dots</code> — розмістіть їх в ряд через
+                <code>display: flex; gap</code>.<br /><br />
+                Кожній крапці задайте: розмір 20×20px,
+                <code>border-radius: 50%</code>, колір фону.<br /><br />
+                Через <code>@keyframes</code> задайте рух: <strong>0%</strong> →
+                <code>translateY(0)</code>, <strong>100%</strong> →
+                <code>translateY(-30px)</code>.<br />
+                Параметри: <strong>0.6s</strong>, <strong>ease-in-out</strong>,
+                <strong>alternate</strong>,
+                <strong>infinite</strong>.<br /><br />
+                Кожній крапці задайте різну затримку через
+                <code>animation-delay</code>:<br />
+                — 1-а крапка: <strong>0s</strong><br />
+                — 2-а крапка: <strong>0.2s</strong><br />
+                — 3-я крапка: <strong>0.4s</strong><br /><br />
+                Завдяки затримкам крапки стрибають по черзі, а не одночасно.
+              </span>
+            </div>
+            <div class="task__implementation task-6">
+              <!--! Код пишимо тут -->
+              <div class="task-6__dots">
+                <div class="task-6__dot"></div>
+                <div class="task-6__dot"></div>
+                <div class="task-6__dot"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 7 -->
+        <section id="task-7" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="7">Task 7.</span>
+              <span class="task__text">
+                Анімація прогрес-бару. Є два вкладені блоки: контейнер
+                <code>.task-7__bar</code> і смужка
+                <code>.task-7__fill</code>.<br /><br />
+                Контейнеру задайте: ширину (~500px), висоту (~30px),
+                <code>border-radius: 15px</code>, <code>overflow: hidden</code>,
+                рамку або колір фону.<br />
+                Смужці задайте: <code>height: 100%</code>, початкову
+                <code>width: 0%</code>, колір фону,
+                <code>border-radius: 15px</code>.<br /><br />
+                Через <code>@keyframes</code> анімуйте ширину: від
+                <code>0%</code> до <code>100%</code>.<br />
+                Параметри: тривалість <strong>3s</strong>, функція
+                <strong>ease-in-out</strong>, повторення
+                <strong>infinite</strong>.<br /><br />
+                ⚠️
+                <em
+                  >Властивість <code>position</code> не потрібна — смужка
+                  заповнює контейнер через <code>height: 100%</code>.</em
+                >
+              </span>
+            </div>
+            <div class="task__implementation task-7">
+              <!--! Код пишимо тут -->
+              <div class="task-7__bar">
+                <div class="task-7__fill"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 8 -->
+        <section id="task-8" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="8">Task 8.</span>
+              <span class="task__text">
+                Каскадна поява карток. Є чотири блоки
+                <code>.task-8__card</code> всередині контейнера — розмістіть їх
+                у рядок через flex.<br /><br />
+                Всім карткам задайте початковий стан: <code>opacity: 0</code> і
+                <code>transform: translateY(30px)</code>.<br />
+                Через <code>@keyframes</code> задайте кінцевий стан (100%):
+                <code>opacity: 1</code> і
+                <code>transform: translateY(0)</code>.<br />
+                Підключіть анімацію з
+                <code>animation-fill-mode: forwards</code> — без цього картки
+                після завершення анімації знову зникнуть.<br /><br />
+                Кожній картці — своя затримка (<code>animation-delay</code>):<br />
+                — 1-а: <strong>0.2s</strong> &nbsp; — 2-а:
+                <strong>0.5s</strong> &nbsp; — 3-я: <strong>0.8s</strong> &nbsp;
+                — 4-а: <strong>1.1s</strong><br /><br />
+                Стилізуйте картки: розміри (~150×100px), колір фону,
+                <code>border-radius</code>, текст по центру.
+              </span>
+            </div>
+            <div class="task__implementation task-8">
+              <!--! Код пишимо тут -->
+              <div class="task-8__cards">
+                <div class="task-8__card">1</div>
+                <div class="task-8__card">2</div>
+                <div class="task-8__card">3</div>
+                <div class="task-8__card">4</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 9 -->
+        <section id="task-9" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="9">Task 9.</span>
+              <span class="task__text">
+                Галерея зображень: hover з масштабом, фільтром і тінню. Є чотири
+                зображення <code>.task-9__img</code> у блоці
+                <code>.task-9__gallery</code> — розмістіть їх в ряд через
+                flex.<br /><br />
+                Кожному зображенню задайте:<br />
+                — фіксовану ширину (~200px)<br />
+                — початковий фільтр <code>filter: brightness(0.8)</code> (трохи
+                затемнені)<br />
+                —
+                <code
+                  >transition: transform 0.35s, box-shadow 0.35s, filter
+                  0.35s</code
+                ><br />
+                — <code>z-index: 1</code><br /><br />
+                При наведенні (<code>.task-9__img:hover</code>):<br />
+                — <code>transform: scale(1.15)</code><br />
+                — <code>box-shadow: 0 12px 30px rgba(0,0,0,0.4)</code><br />
+                — <code>filter: brightness(1)</code> (яскравість
+                відновлюється)<br />
+                — <code>z-index: 2</code><br /><br />
+                💡
+                <em
+                  ><code>z-index</code> на flex-елементах працює без
+                  <code>position</code> — збільшена картинка перекриватиме
+                  сусідів.</em
+                >
+              </span>
+            </div>
+            <div class="task__implementation task-9">
+              <!--! Код пишимо тут -->
+              <div class="task-9__gallery">
+                <img
+                  src="img/task-7/nature1.jpg"
+                  alt="nature"
+                  class="task-9__img"
+                />
+                <img
+                  src="img/task-7/nature2.jpg"
+                  alt="nature"
+                  class="task-9__img"
+                />
+                <img
+                  src="img/task-7/nature3.jpg"
+                  alt="nature"
+                  class="task-9__img"
+                />
+                <img
+                  src="img/task-7/nature4.jpg"
+                  alt="nature"
+                  class="task-9__img"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--TODO Task 10 -->
+        <section id="task-10" class="main__task task">
+          <div class="task__container">
+            <div class="task__description">
+              <span class="task__title" data-num="10">Task 10.</span>
+              <span class="task__text">
+                Комплексна анімація: поєднання кількох властивостей. Є блок
+                <code>.task-10__element</code> — задайте йому розміри 100×100px,
+                колір фону та підключіть складну безперервну анімацію.<br /><br />
+                Через <code>@keyframes</code> опишіть <strong>5 кадрів</strong>,
+                де одночасно змінюються кілька властивостей:<br />
+                — <strong>0%</strong>: <code>translateX(0)</code>,
+                <code>rotate(0deg)</code>, <code>scale(1)</code>,
+                <code>border-radius: 0%</code>, <code>hue-rotate(0deg)</code
+                ><br />
+                — <strong>25%</strong>: <code>translateX(150px)</code>,
+                <code>rotate(90deg)</code>, <code>scale(1.2)</code>,
+                <code>border-radius: 25%</code>, <code>hue-rotate(90deg)</code
+                ><br />
+                — <strong>50%</strong>: <code>translateX(150px)</code>,
+                <code>rotate(180deg)</code>, <code>scale(0.8)</code>,
+                <code>border-radius: 50%</code>, <code>hue-rotate(180deg)</code
+                ><br />
+                — <strong>75%</strong>: <code>translateX(0)</code>,
+                <code>rotate(270deg)</code>, <code>scale(1.2)</code>,
+                <code>border-radius: 25%</code>, <code>hue-rotate(270deg)</code
+                ><br />
+                — <strong>100%</strong>: повернення до початкового стану (0%)<br /><br />
+                Пам'ятайте: <code>transform</code> і <code>filter</code> — це
+                окремі властивості CSS. <code>translateX</code>,
+                <code>rotate</code>, <code>scale</code> пишуться в один рядок
+                <code>transform</code>, а <code>hue-rotate</code> — у
+                <code>filter</code>.<br /><br />
+                Параметри: тривалість <strong>6s</strong>, функція
+                <strong>ease-in-out</strong>, повторення
+                <strong>infinite</strong>.
+              </span>
+            </div>
+            <div class="task__implementation task-10">
+              <!--! Код пишимо тут -->
+              <div class="task-10__element"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="footer__container"></div>
+      </footer>
+    </div>
+  </body>
+</html>
