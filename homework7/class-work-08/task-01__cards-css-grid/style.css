@@ -1,0 +1,132 @@
+html {
+  font-size: 100%;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+a,
+a:visited {
+  text-decoration: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  padding-bottom: 5rem;
+  background-color: #6b6868;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.wrapper {
+  width: min(calc(100% - 2rem), 75rem);
+  margin-inline: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 0.625rem;
+  color: #101010;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  grid-template-rows: 1fr auto;
+}
+
+.card__image {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__title {
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.card__content {
+  grid-column: 2 / 4;
+  grid-row: 1 / 2;
+  padding: 16px;
+}
+
+.card__description {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.card__date,
+.card__readtime {
+  font-size: 14.4px;
+  line-height: 1;
+}
+
+.card__date {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  padding-left: 16px;
+  padding-bottom: 16px;
+}
+
+.card__readtime {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+  padding-right: 16px;
+  padding-bottom: 16px;
+}
+
+.card__image img {
+}
+
+@media screen and (max-width: 792px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  .card {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 250px 1fr auto;
+  }
+
+  .card__image {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .card__content {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+  }
+
+  .card__date {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+  }
+
+  .card__readtime {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+  }
+}
