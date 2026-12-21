@@ -4,6 +4,7 @@ import {
   ChevronDown,
   Heart,
   Languages,
+  Lock,
   Menu,
   Palette,
   Search,
@@ -35,12 +36,25 @@ type HeaderProps = {
   onSearchChange: (value: string) => void;
 };
 
+function ThemeSwatch({ colors, className = 'h-6 w-6' }: { colors: [string, string, string]; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] ${className}`}
+    >
+      <span className="h-full w-1/2" style={{ backgroundColor: colors[0] }} />
+      <span className="h-full w-1/4" style={{ backgroundColor: colors[1] }} />
+      <span className="h-full w-1/4" style={{ backgroundColor: colors[2] }} />
+    </span>
+  );
+}
+
 export function AnnouncementBar() {
   const { t } = useLanguage();
   const messages = [t('promoOne'), t('promoTwo'), t('promoThree'), t('featureQuality')];
 
   return (
-    <div className="marquee-mask relative overflow-hidden border-b border-black/20 bg-[var(--accent)] py-2.5 text-[var(--accent-ink)]">
+    <div className="marquee-mask relative overflow-hidden border-b border-black/20 bg-[var(--accent)] py-2 text-[var(--accent-ink)] sm:py-2.5">
       <span className="sr-only">{messages.join(' · ')}</span>
       <div className="flex w-max animate-marquee" aria-hidden="true">
         {[0, 1].map((group) => (
@@ -117,14 +131,14 @@ export function Header({
     onSection(section);
   };
 
-  const navItems: Array<{ key: TranslationKey; active: boolean; onClick: () => void }> = [
+  const navItems: Array<{ key: TranslationKey; active: boolean; onClick: () => void; locked?: boolean }> = [
     { key: 'home', active: currentView === 'home', onClick: () => navigate('home') },
     { key: 'catalog', active: currentView === 'catalog' || currentView === 'compare', onClick: () => navigate('catalog') },
-    { key: 'map', active: currentView === 'map', onClick: () => navigate('map') },
-    { key: 'forecastNav', active: currentView === 'forecast', onClick: () => navigate('forecast') },
-    { key: 'lurePickerNav', active: currentView === 'lure-picker', onClick: () => navigate('lure-picker') },
+    { key: 'map', active: currentView === 'map', onClick: () => navigate('map'), locked: !account },
+    { key: 'forecastNav', active: currentView === 'forecast', onClick: () => navigate('forecast'), locked: !account },
+    { key: 'lurePickerNav', active: currentView === 'lure-picker', onClick: () => navigate('lure-picker'), locked: !account },
+    { key: 'delivery', active: false, onClick: () => goToSection('delivery'), locked: !account },
     { key: 'about', active: false, onClick: () => goToSection('about') },
-    { key: 'delivery', active: false, onClick: () => goToSection('delivery') },
   ];
 
   const searchField = (extraClass: string) => (
@@ -136,7 +150,7 @@ export function Header({
         onFocus={() => onNavigate('catalog')}
         placeholder={t('search')}
         aria-label={t('search')}
-        className="h-[52px] w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] pl-12 pr-11 text-base font-medium text-[var(--ink)] outline-none transition placeholder:text-[var(--placeholder)] hover:border-[var(--border-hover)] focus:border-[var(--accent)] focus:shadow-[0_0_0_4px_var(--ring)] sm:h-14 sm:text-[17px]"
+        className="h-11 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] pl-12 pr-11 text-base font-medium text-[var(--ink)] outline-none transition placeholder:text-[var(--placeholder)] hover:border-[var(--border-hover)] focus:border-[var(--accent)] focus:shadow-[0_0_0_4px_var(--ring)] sm:h-14 sm:text-[17px]"
       />
       {searchValue && (
         <button
@@ -154,18 +168,18 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-xl">
-      <div className="header-wide flex h-[74px] items-center gap-3 sm:gap-4 lg:gap-5">
+      <div className="header-wide flex h-14 items-center gap-2 sm:h-[74px] sm:gap-4 lg:gap-4 xl:gap-5">
         <button className="flex shrink-0 items-center gap-2.5 text-left sm:gap-3" onClick={() => navigate('home')}>
           <img
             src="/logo.png"
             alt="Hook & Line"
-            className="h-11 w-auto shrink-0 rounded-xl object-contain shadow-[0_0_24px_var(--glow)] sm:h-12"
+            className="h-10 w-auto shrink-0 rounded-xl object-contain shadow-[0_0_24px_var(--glow)] sm:h-11 lg:h-12"
           />
-          <span className="flex flex-col leading-none">
+          <span className="hidden flex-col leading-none min-[440px]:flex">
             <span className="font-display text-[15px] font-bold uppercase tracking-[0.02em] text-[var(--ink)] sm:text-[17px]">
               Hook &amp; Line
             </span>
-            <span className="mt-1.5 text-[8px] font-bold uppercase tracking-[0.18em] text-[var(--muted)] sm:text-[9px] sm:tracking-[0.22em]">
+            <span className="mt-1.5 hidden text-[8px] font-bold uppercase tracking-[0.18em] text-[var(--muted)] sm:block sm:text-[9px] sm:tracking-[0.22em] lg:hidden xl:block 2xl:hidden">
               {t('brandTagline')}
             </span>
           </span>
@@ -176,11 +190,15 @@ export function Header({
             <button
               key={item.key}
               onClick={item.onClick}
-              className={`relative whitespace-nowrap transition ${
+              title={item.locked ? t('authRequiredBadge') : undefined}
+              className={`relative inline-flex items-center gap-1 whitespace-nowrap transition ${
                 item.active ? 'text-[var(--accent)]' : 'text-[var(--ink-2)] hover:text-[var(--ink)]'
               }`}
             >
               {t(item.key)}
+              {item.locked && (
+                <Lock size={12} aria-hidden="true" className={item.active ? '' : 'text-[var(--muted)]'} />
+              )}
               {item.active && (
                 <span className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--glow)]" />
               )}
@@ -188,7 +206,7 @@ export function Header({
           ))}
         </nav>
 
-        <div className="ml-auto flex min-w-0 items-center gap-2">
+        <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
           {searchField('hidden w-[300px] shrink-0 lg:block xl:w-[400px] 2xl:w-[320px]')}
 
           <div className="relative hidden lg:block" ref={languageMenuRef}>
@@ -256,29 +274,30 @@ export function Header({
               <ChevronDown size={14} className={themeMenuOpen ? 'rotate-180 transition' : 'transition'} />
             </button>
             {themeMenuOpen && (
-              <div className={`${menuClass} right-0 top-[52px] w-60`}>
-                {themeOptions.map((option) => {
-                  const OptionIcon = option.icon;
-                  const active = option.id === theme;
-                  return (
-                    <button
-                      key={option.id}
-                      onClick={() => {
-                        setTheme(option.id);
-                        setThemeMenuOpen(false);
-                      }}
-                      className={`${optionBase} ${active ? optionActiveClass : optionIdleClass}`}
-                    >
-                      <span className="flex h-6 w-6 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)]">
-                        <span className="h-full w-1/2" style={{ backgroundColor: option.swatch[0] }} />
-                        <span className="h-full w-1/2" style={{ backgroundColor: option.swatch[1] }} />
-                      </span>
-                      <OptionIcon size={16} className="shrink-0" />
-                      <span className="flex-1">{t(option.labelKey)}</span>
-                      {active && <Check size={15} />}
-                    </button>
-                  );
-                })}
+              <div className={`${menuClass} right-0 top-[52px] w-[22rem] p-2`}>
+                <p className="px-2 pb-1.5 pt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  {t('theme')}
+                </p>
+                <div className="grid grid-cols-2 gap-1">
+                  {themeOptions.map((option) => {
+                    const active = option.id === theme;
+                    return (
+                      <button
+                        key={option.id}
+                        onClick={() => {
+                          setTheme(option.id);
+                          setThemeMenuOpen(false);
+                        }}
+                        aria-pressed={active}
+                        className={`${optionBase} min-w-0 !px-2.5 !py-2 ${active ? optionActiveClass : optionIdleClass}`}
+                      >
+                        <ThemeSwatch colors={option.swatch} />
+                        <span className="min-w-0 flex-1 truncate text-[13px]">{t(option.labelKey)}</span>
+                        {active && <Check size={14} className="shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
@@ -342,7 +361,7 @@ export function Header({
       </div>
 
       <div className="border-t border-[var(--border)] lg:hidden">
-        <div className="container-wide py-3">{searchField('')}</div>
+        <div className="container-wide py-2 sm:py-3">{searchField('')}</div>
       </div>
 
       {menuOpen && (
@@ -353,13 +372,15 @@ export function Header({
                 <button
                   key={item.key}
                   onClick={item.onClick}
-                  className={`rounded-lg px-3 py-3 text-left transition ${
+                  title={item.locked ? t('authRequiredBadge') : undefined}
+                  className={`flex items-center justify-between gap-2 rounded-lg px-3 py-3 text-left transition ${
                     item.active
                       ? 'bg-[var(--accent-soft-2)] text-[var(--accent)]'
                       : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]'
                   }`}
                 >
-                  {t(item.key)}
+                  <span>{t(item.key)}</span>
+                  {item.locked && <Lock size={13} aria-hidden="true" className="shrink-0 text-[var(--muted)]" />}
                 </button>
               ))}
             </nav>
@@ -405,29 +426,30 @@ export function Header({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 border-t border-[var(--border)] pt-4">
-              <Palette size={16} className="text-[var(--accent)]" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
-                {t('theme')}
-              </span>
-              <div className="ml-auto flex items-center gap-1.5">
+            <div className="border-t border-[var(--border)] pt-4">
+              <div className="mb-2.5 flex items-center gap-2">
+                <Palette size={16} className="text-[var(--accent)]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
+                  {t('theme')}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
                 {themeOptions.map((option) => {
-                  const OptionIcon = option.icon;
                   const active = option.id === theme;
                   return (
                     <button
                       key={option.id}
                       onClick={() => setTheme(option.id)}
-                      aria-label={t(option.labelKey)}
-                      title={t(option.labelKey)}
                       aria-pressed={active}
-                      className={`flex h-9 w-9 items-center justify-center rounded-lg border transition ${
+                      className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-bold transition ${
                         active
                           ? 'border-[var(--accent-border)] bg-[var(--accent-soft-2)] text-[var(--accent)]'
-                          : 'border-[var(--border)] text-[var(--muted)] hover:text-[var(--ink)]'
+                          : 'border-[var(--border)] text-[var(--ink-2)] hover:border-[var(--border-hover)]'
                       }`}
                     >
-                      <OptionIcon size={16} />
+                      <ThemeSwatch colors={option.swatch} className="h-6 w-6" />
+                      <span className="min-w-0 flex-1 truncate">{t(option.labelKey)}</span>
+                      {active && <Check size={14} className="shrink-0" />}
                     </button>
                   );
                 })}

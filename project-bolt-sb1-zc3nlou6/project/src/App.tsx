@@ -22,10 +22,12 @@ import { SuccessPage } from '@/pages/SuccessPage';
 import { FavoritesPage } from '@/pages/FavoritesPage';
 import { ForecastPage } from '@/pages/ForecastPage';
 import { LurePickerPage } from '@/pages/LurePickerPage';
-import { COMPARE_LIMIT, LanguageContext, themeOptions } from '@/lib/ui';
+import { COMPARE_LIMIT, LanguageContext, requiresAccount, themeOptions } from '@/lib/ui';
 import type { CartItem, LinkedAccount, OrderDetails, SectionId, Theme, View } from '@/lib/ui';
 
 type AssistantSeed = { text: string; nonce: number } | null;
+/** Target the guest tried to open before signing in; opened right after the account is linked. */
+type PendingAccess = { view: View } | { section: SectionId } | null;
 
 export default function App() {
   const [view, setView] = useState<View>('home');
@@ -87,6 +89,8 @@ export default function App() {
     }
   });
   const [accountOpen, setAccountOpen] = useState(false);
+  /** Section the guest tried to open; opened automatically after they sign in. */
+  const [pendingAccess, setPendingAccess] = useState<PendingAccess>(null);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantSeed, setAssistantSeed] = useState<AssistantSeed>(null);
   const seedNonce = useRef(0);
@@ -164,9 +168,54 @@ export default function App() {
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  const navigate = useCallback((nextView: View) => {
-    setView(nextView);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const navigate = useCallback(
+    (nextView: View) => {
+      if (requiresAccount(nextView) && !account) {
+        setPendingAccess({ view: nextView });
+        setAccountOpen(true);
+        return;
+      }
+      setView(nextView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [account],
+  );
+
+  // If the account is unlinked while a registered-only section is open, leave it.
+  useEffect(() => {
+    if (!account && requiresAccount(view)) setView('home');
+  }, [account, view]);
+
+  const closeAccountDialog = useCallback(() => {
+    setAccountOpen(false);
+    setPendingAccess(null);
+  }, []);
+
+  const handleAccountLink = useCallback(
+    (linked: LinkedAccount) => {
+      setAccount(linked);
+      setAccountOpen(false);
+      if (!pendingAccess) return;
+      if ('view' in pendingAccess) {
+        setView(pendingAccess.view);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const target = pendingAccess.section;
+        setView('home');
+        window.setTimeout(
+          () => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+          120,
+        );
+      }
+      setPendingAccess(null);
+    },
+    [pendingAccess],
+  );
+
+  const handleAccountUnlink = useCallback(() => {
+    setAccount(null);
+    setPendingAccess(null);
+    setView((current) => (requiresAccount(current) ? 'home' : current));
   }, []);
 
   const goToCatalog = useCallback(() => {
@@ -241,6 +290,11 @@ export default function App() {
   }, [navigate]);
 
   const goToSection = (section: SectionId) => {
+    if (section === 'delivery' && !account) {
+      setPendingAccess({ section });
+      setAccountOpen(true);
+      return;
+    }
     const scroll = () => document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (view !== 'home') {
       setView('home');
@@ -331,8 +385,9 @@ export default function App() {
     />
   );
 
+  const shownView: View = !account && requiresAccount(view) ? 'home' : view;
   let content;
-  if (view === 'home')
+  if (shownView === 'home')
     content = (
       <HomePage
         onOpen={openProduct}
@@ -342,6 +397,8 @@ export default function App() {
         onMap={() => goToMap()}
         onForecast={() => navigate('forecast')}
         onLurePicker={() => navigate('lure-picker')}
+        onDelivery={() => goToSection('delivery')}
+        locked={!account}
         onBrandCatalog={openBrandCatalog}
         onCategoryCatalog={openCategoryCatalog}
         comparedIds={compareIds}
@@ -350,7 +407,7 @@ export default function App() {
         onToggleFavorite={toggleFavorite}
       />
     );
-  if (view === 'catalog')
+  if (shownView === 'catalog')
     content = (
       <CatalogPage
         query={query}
@@ -370,7 +427,7 @@ export default function App() {
         onAddKit={addKitToCart}
       />
     );
-  if (view === 'product')
+  if (shownView === 'product')
     content = (
       <ProductPage
         product={selectedProduct}
@@ -387,7 +444,7 @@ export default function App() {
         onToggleFavorite={toggleFavorite}
       />
     );
-  if (view === 'favorites')
+  if (shownView === 'favorites')
     content = (
       <FavoritesPage
         products={favoriteProducts}
@@ -399,7 +456,7 @@ export default function App() {
         onCatalog={goToCatalog}
       />
     );
-  if (view === 'forecast')
+  if (shownView === 'forecast')
     content = (
       <ForecastPage
         onMap={(waterId) => goToMap(waterId)}
@@ -407,9 +464,9 @@ export default function App() {
         onAdd={addToCart}
       />
     );
-  if (view === 'lure-picker')
+  if (shownView === 'lure-picker')
     content = <LurePickerPage onOpen={openProduct} onAdd={addToCart} onCatalogLures={goToLureCatalog} />;
-  if (view === 'compare')
+  if (shownView === 'compare')
     content = (
       <ComparePage
         products={compareProducts}
@@ -421,7 +478,7 @@ export default function App() {
         onClear={clearCompare}
       />
     );
-  if (view === 'map')
+  if (shownView === 'map')
     content = (
       <MapPage
         key={`map-${mapFocus.nonce}`}
@@ -431,14 +488,14 @@ export default function App() {
         onAddKit={addKitToCart}
       />
     );
-  if (view === 'cart') content = cartView;
-  if (view === 'checkout')
+  if (shownView === 'cart') content = cartView;
+  if (shownView === 'checkout')
     content = cart.length ? (
       <CheckoutPage items={cart} onBack={() => navigate('cart')} onComplete={completeOrder} />
     ) : (
       cartView
     );
-  if (view === 'success' && order)
+  if (shownView === 'success' && order)
     content = <SuccessPage order={order} onHome={() => navigate('home')} onCatalog={goToCatalog} />;
 
   return (
@@ -448,11 +505,14 @@ export default function App() {
       >
         <AnnouncementBar />
         <Header
-          currentView={view}
+          currentView={shownView}
           cartCount={cartCount}
           favoritesCount={favoriteProducts.length}
           account={account}
-          onAccount={() => setAccountOpen(true)}
+          onAccount={() => {
+            setPendingAccess(null);
+            setAccountOpen(true);
+          }}
           searchValue={query}
           onNavigate={(nextView) => {
             if (nextView === 'catalog' && view !== 'catalog') {
@@ -469,7 +529,7 @@ export default function App() {
           }}
         />
         <div className="flex-1">{content}</div>
-        <Footer onHome={() => navigate('home')} onCatalog={goToCatalog} onSection={goToSection} />
+        <Footer onHome={() => navigate('home')} onCatalog={goToCatalog} onSection={goToSection} locked={!account} />
         <AssistantWidget
           open={assistantOpen}
           seed={assistantSeed}
@@ -480,13 +540,14 @@ export default function App() {
         />
         <AccountDialog
           open={accountOpen}
-          onClose={() => setAccountOpen(false)}
+          onClose={closeAccountDialog}
           account={account}
           favoritesCount={favoriteProducts.length}
           cartCount={cartCount}
           compareCount={compareIds.length}
-          onLink={setAccount}
-          onUnlink={() => setAccount(null)}
+          prompt={pendingAccess ? ('view' in pendingAccess ? 'features' : 'delivery') : null}
+          onLink={handleAccountLink}
+          onUnlink={handleAccountUnlink}
         />
         {showCompareBar && (
           <CompareBar

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef } from 'react';
-import { Moon, Sun, Sunset, Waves } from 'lucide-react';
+import { Aperture, Flame, Flower2, Heart, Moon, Sun, Sunrise, Sunset, Waves } from 'lucide-react';
 import type { LanguageCode, TranslationKey } from '@/data/translations';
 import type { Product } from '@/data/products';
 
@@ -17,9 +17,29 @@ export type View =
   | 'lure-picker';
 /** Maximum number of products kept in the comparison table at the same time. */
 export const COMPARE_LIMIT = 4;
+/** Sections available only to registered (signed-in) users. */
+export const ACCOUNT_ONLY_VIEWS: readonly View[] = ['map', 'forecast', 'lure-picker'];
+export function requiresAccount(view: View): boolean {
+  return ACCOUNT_ONLY_VIEWS.includes(view);
+}
 export type SectionId = 'featured' | 'reviews' | 'categories' | 'delivery' | 'about';
-export type Theme = 'light' | 'dark' | 'ocean' | 'sunset';
-export type ThemeOption = { id: Theme; labelKey: TranslationKey; icon: typeof Sun; swatch: [string, string] };
+export type Theme =
+  | 'light'
+  | 'dark'
+  | 'ocean'
+  | 'sunset'
+  | 'day'
+  | 'violet'
+  | 'crimson'
+  | 'rose'
+  | 'graphite';
+export type ThemeOption = {
+  id: Theme;
+  labelKey: TranslationKey;
+  icon: typeof Sun;
+  /** Preview colours: page background, card surface and accent. */
+  swatch: [string, string, string];
+};
 
 export type CartItem = { product: Product; quantity: number };
 export type OrderDetails = { orderNumber: string; total: number; delivery: string; customerName: string };
@@ -46,13 +66,18 @@ export const HERO_IMAGE =
 export const ABOUT_IMAGE =
   'https://images.pexels.com/photos/27207261/pexels-photo-27207261.jpeg?auto=compress&cs=tinysrgb&w=1200';
 
-/* Theme ids are persisted in localStorage, so they stay stable while the
-   labels and palettes describe the accent variant on the dark base. */
+/* Theme ids are persisted in localStorage, so they stay stable.
+   Each theme has its own palette: page/surface tones plus accent and glow. */
 export const themeOptions: ThemeOption[] = [
-  { id: 'light', labelKey: 'lightTheme', icon: Sun, swatch: ['#050806', '#7dff4f'] },
-  { id: 'dark', labelKey: 'darkTheme', icon: Moon, swatch: ['#030705', '#34d399'] },
-  { id: 'ocean', labelKey: 'oceanTheme', icon: Waves, swatch: ['#03080c', '#4fe3ff'] },
-  { id: 'sunset', labelKey: 'sunsetTheme', icon: Sunset, swatch: ['#0b0705', '#ff9d3f'] },
+  { id: 'light', labelKey: 'lightTheme', icon: Sun, swatch: ['#050806', '#0b120e', '#7dff4f'] },
+  { id: 'dark', labelKey: 'darkTheme', icon: Moon, swatch: ['#030705', '#08110c', '#34d399'] },
+  { id: 'day', labelKey: 'dayTheme', icon: Sunrise, swatch: ['#f4f7f2', '#ffffff', '#15803d'] },
+  { id: 'ocean', labelKey: 'oceanTheme', icon: Waves, swatch: ['#03080c', '#08131a', '#4fe3ff'] },
+  { id: 'sunset', labelKey: 'sunsetTheme', icon: Sunset, swatch: ['#0b0705', '#140e0a', '#ff9d3f'] },
+  { id: 'violet', labelKey: 'violetTheme', icon: Flower2, swatch: ['#08050f', '#100b1c', '#b78cff'] },
+  { id: 'crimson', labelKey: 'crimsonTheme', icon: Flame, swatch: ['#0d0506', '#170a0c', '#ff5468'] },
+  { id: 'rose', labelKey: 'roseTheme', icon: Heart, swatch: ['#0d050b', '#170b14', '#ff6ad5'] },
+  { id: 'graphite', labelKey: 'graphiteTheme', icon: Aperture, swatch: ['#08090a', '#111315', '#e8edf2'] },
 ];
 
 export const sortOptions = [

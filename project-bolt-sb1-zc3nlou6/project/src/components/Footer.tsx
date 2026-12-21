@@ -1,3 +1,4 @@
+import { Lock } from 'lucide-react';
 import { useLanguage } from '@/lib/ui';
 import type { SectionId } from '@/lib/ui';
 
@@ -5,10 +6,12 @@ export function Footer({
   onHome,
   onCatalog,
   onSection,
+  locked,
 }: {
   onHome: () => void;
   onCatalog: () => void;
   onSection: (section: SectionId) => void;
+  locked: boolean;
 }) {
   const { t } = useLanguage();
 
@@ -31,11 +34,16 @@ export function Footer({
           <button onClick={onCatalog} className="font-semibold transition hover:text-[var(--accent)]">
             {t('catalog')}
           </button>
+          <button
+            onClick={() => onSection('delivery')}
+            title={locked ? t('authRequiredBadge') : undefined}
+            className="inline-flex items-center gap-1.5 font-semibold transition hover:text-[var(--accent)]"
+          >
+            {t('delivery')}
+            {locked && <Lock size={12} className="text-[var(--muted)]" aria-hidden="true" />}
+          </button>
           <button onClick={() => onSection('about')} className="font-semibold transition hover:text-[var(--accent)]">
             {t('about')}
-          </button>
-          <button onClick={() => onSection('delivery')} className="font-semibold transition hover:text-[var(--accent)]">
-            {t('delivery')}
           </button>
           <span>© 2026 Hook &amp; Line</span>
         </div>

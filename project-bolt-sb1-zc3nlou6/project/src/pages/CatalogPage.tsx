@@ -97,7 +97,7 @@ export function CatalogPage({
 
   return (
     <main className="container-wide animate-fade-up py-8 sm:py-12">
-      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-[var(--muted)]">
             <button
@@ -118,7 +118,7 @@ export function CatalogPage({
         <div className="flex items-center gap-3">
           <button
             onClick={() => setFiltersOpen(!filtersOpen)}
-            className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-bold text-[var(--ink)] transition hover:border-[var(--border-hover)] md:hidden"
+            className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-bold text-[var(--ink)] transition hover:border-[var(--border-hover)] lg:hidden"
           >
             <span>{t('filters')}</span>
             <ChevronDown size={16} className={filtersOpen ? 'rotate-180 transition' : 'transition'} />
@@ -171,7 +171,7 @@ export function CatalogPage({
         <aside
           className={`${
             filtersOpen ? 'block' : 'hidden'
-          } rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 md:block lg:sticky lg:top-24`}
+          } rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:block lg:sticky lg:top-24`}
         >
           <div className="mb-5 flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-[var(--ink)]">{t('filters')}</h2>
@@ -358,7 +358,7 @@ export function CatalogPage({
           </div>
 
           {filtered.length ? (
-            <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {filtered.map((product) => (
                 <ProductCard
                   key={product.id}

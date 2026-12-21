@@ -154,7 +154,7 @@ export function ProductPage({
             type="button"
             onClick={() => setLightbox({ src: activePhoto, alt: product.imageAlt, author: product.name })}
             aria-label={product.name}
-            className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-3)] text-left lg:aspect-[1.08]"
+            className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-3)] text-left sm:aspect-[16/10] lg:aspect-[1.08]"
           >
             <img src={activePhoto} alt={product.imageAlt} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -212,7 +212,7 @@ export function ProductPage({
             )}
           </div>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-[var(--ink)] sm:text-5xl">
+          <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-[var(--ink)] sm:text-5xl">
             {product.name}
           </h1>
 

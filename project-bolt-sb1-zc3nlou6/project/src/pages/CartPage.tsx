@@ -16,21 +16,21 @@ export function QuantityControl({
 }) {
   const { t } = useLanguage();
   return (
-    <div className="flex h-9 items-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-2)]">
+    <div className="flex h-10 items-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-2)]">
       <button
         onClick={onDecrease}
-        className="flex h-full w-8 items-center justify-center text-[var(--muted)] transition hover:text-[var(--accent)]"
+        className="flex h-full w-9 items-center justify-center text-[var(--muted)] transition hover:text-[var(--accent)]"
         aria-label={t('decreaseQuantity')}
       >
-        <Minus size={14} />
+        <Minus size={15} />
       </button>
       <span className="w-6 text-center text-sm font-bold text-[var(--ink)]">{quantity}</span>
       <button
         onClick={onIncrease}
-        className="flex h-full w-8 items-center justify-center text-[var(--muted)] transition hover:text-[var(--accent)]"
+        className="flex h-full w-9 items-center justify-center text-[var(--muted)] transition hover:text-[var(--accent)]"
         aria-label={t('increaseQuantity')}
       >
-        <Plus size={14} />
+        <Plus size={15} />
       </button>
     </div>
   );
@@ -51,7 +51,7 @@ export function OrderSummary({
 }) {
   const { t } = useLanguage();
   return (
-    <aside className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-24">
+    <aside className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 lg:sticky lg:top-24">
       <h2 className="font-display text-lg font-bold text-[var(--ink)]">{t('orderSummary')}</h2>
 
       <div className="mt-5 space-y-4 border-b border-[var(--border)] pb-5">
@@ -156,7 +156,7 @@ export function CartPage({
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_350px]">
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+        <section className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
           <div className="mb-2 flex items-center justify-between border-b border-[var(--border)] pb-4">
             <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
               {items.length} {t('positions')}
@@ -172,45 +172,45 @@ export function CartPage({
           {items.map(({ product, quantity }) => (
             <div
               key={product.id}
-              className="flex gap-4 border-b border-[var(--border)] py-5 last:border-b-0 last:pb-0"
+              className="flex flex-col gap-3 border-b border-[var(--border)] py-4 last:border-b-0 last:pb-0 sm:flex-row sm:items-center sm:gap-4 sm:py-5"
             >
-              <button
-                onClick={() => onOpenProduct(product)}
-                className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-3)] sm:h-24 sm:w-24"
-              >
-                <img src={product.image} alt={product.imageAlt} className="h-full w-full object-cover" />
-              </button>
+              <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                <button
+                  onClick={() => onOpenProduct(product)}
+                  className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-3)] sm:h-24 sm:w-24"
+                >
+                  <img src={product.image} alt={product.imageAlt} className="h-full w-full object-cover" />
+                </button>
 
-              <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
                     {product.category}
                   </p>
                   <button
                     onClick={() => onOpenProduct(product)}
-                    className="mt-1.5 text-left font-display text-sm font-bold text-[var(--ink)] transition hover:text-[var(--accent)]"
+                    className="mt-1.5 text-left font-display text-sm font-bold leading-snug text-[var(--ink)] transition hover:text-[var(--accent)] sm:text-base"
                   >
                     {product.name}
                   </button>
                 </div>
+              </div>
 
-                <div className="flex items-center justify-between gap-3 sm:justify-end sm:gap-4">
-                  <QuantityControl
-                    quantity={quantity}
-                    onDecrease={() => onUpdate(product.id, quantity - 1)}
-                    onIncrease={() => onUpdate(product.id, quantity + 1)}
-                  />
-                  <span className="min-w-[78px] text-right font-display text-base font-bold text-[var(--ink)]">
-                    {currency(product.price * quantity)}
-                  </span>
-                  <button
-                    onClick={() => onRemove(product.id)}
-                    className="text-[var(--muted)] transition hover:text-[var(--error-text)]"
-                    aria-label={`${t('remove')}: ${product.name}`}
-                  >
-                    <Trash2 size={17} />
-                  </button>
-                </div>
+              <div className="flex items-center justify-between gap-3 sm:shrink-0 sm:justify-end sm:gap-4">
+                <QuantityControl
+                  quantity={quantity}
+                  onDecrease={() => onUpdate(product.id, quantity - 1)}
+                  onIncrease={() => onUpdate(product.id, quantity + 1)}
+                />
+                <span className="min-w-[72px] flex-1 text-right font-display text-base font-bold text-[var(--ink)] sm:flex-none sm:min-w-[78px]">
+                  {currency(product.price * quantity)}
+                </span>
+                <button
+                  onClick={() => onRemove(product.id)}
+                  className="flex h-10 w-8 shrink-0 items-center justify-center text-[var(--muted)] transition hover:text-[var(--error-text)]"
+                  aria-label={`${t('remove')}: ${product.name}`}
+                >
+                  <Trash2 size={18} />
+                </button>
               </div>
             </div>
           ))}

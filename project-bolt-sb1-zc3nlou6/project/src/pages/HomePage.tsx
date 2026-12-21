@@ -5,6 +5,7 @@ import {
   CalendarDays,
   CreditCard,
   Fish as FishIcon,
+  Lock,
   MapPin,
   PackageCheck,
   RotateCcw,
@@ -46,6 +47,9 @@ type HomePageProps = {
   onMap: () => void;
   onForecast: () => void;
   onLurePicker: () => void;
+  onDelivery: () => void;
+  /** True for guests: map, forecast, lure picker and delivery prompt to sign in. */
+  locked: boolean;
   onBrandCatalog: (brandId: BrandId) => void;
   onCategoryCatalog: (category: CategoryFilter) => void;
   comparedIds: string[];
@@ -103,6 +107,8 @@ export function HomePage({
   onMap,
   onForecast,
   onLurePicker,
+  onDelivery,
+  locked,
   onBrandCatalog,
   onCategoryCatalog,
   comparedIds,
@@ -186,14 +192,14 @@ export function HomePage({
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,6,4,0.97)_0%,rgba(3,6,4,0.9)_34%,rgba(3,6,4,0.55)_66%,rgba(3,6,4,0.2)_100%)]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(3,6,4,0.45)_0%,rgba(3,6,4,0)_30%,rgba(3,6,4,0.6)_100%)]" />
 
-        <div className="container-wide relative flex min-h-[600px] items-center py-16 sm:min-h-[640px] sm:py-20 lg:min-h-[700px]">
+        <div className="container-wide relative flex min-h-[520px] items-center py-12 sm:min-h-[640px] sm:py-20 lg:min-h-[700px]">
           <div className="max-w-[660px]">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[var(--accent)] backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]" />
               {t('heroBadge')}
             </span>
 
-            <h1 className="mt-6 font-display text-[40px] font-bold leading-[1.03] tracking-[-0.035em] text-white sm:text-[56px] lg:text-[70px]">
+            <h1 className="mt-5 font-display text-[34px] font-bold leading-[1.05] tracking-[-0.035em] text-white sm:mt-6 sm:text-[56px] sm:leading-[1.03] lg:text-[70px]">
               <span className="block">{t('heroTitleOne')}</span>
               <span className="mt-1 block text-[var(--accent)] [text-shadow:0_0_42px_var(--glow)]">
                 {t('heroTitleTwo')}
@@ -270,8 +276,8 @@ export function HomePage({
           </div>
 
           <div className="mt-8 grid items-start gap-7 lg:grid-cols-[0.7fr_1.3fr]">
-            <div>
-              <div role="tablist" aria-label={t('fish')} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+            <div className="min-w-0">
+              <div role="tablist" aria-label={t('fish')} className="scrollbar-hidden -mx-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-2">
                 {fishList.map((fish) => {
                   const active = fish.id === selectedFish;
                   return (
@@ -281,7 +287,7 @@ export function HomePage({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedFish(fish.id)}
-                      className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-left text-sm font-bold transition duration-200 ${
+                      className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm font-bold transition duration-200 sm:shrink sm:gap-2.5 sm:py-3 ${
                         active
                           ? 'border-[var(--accent-border)] bg-[var(--accent-soft-2)] text-[var(--accent)] shadow-[0_0_26px_-10px_var(--glow)]'
                           : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--border-hover)] hover:text-[var(--ink)]'
@@ -308,14 +314,32 @@ export function HomePage({
               )}
 
               <div className="mt-4 flex flex-col gap-2.5">
-                <button type="button" onClick={onMap} className={`${ghostButtonClass} w-full`}>
+                <button
+                  type="button"
+                  onClick={onMap}
+                  title={locked ? t('authRequiredBadge') : undefined}
+                  className={`${ghostButtonClass} w-full`}
+                >
                   <MapPin size={16} className="text-[var(--accent)]" /> {t('exploreMap')}
+                  {locked && <Lock size={13} className="text-[var(--muted)]" aria-hidden="true" />}
                 </button>
-                <button type="button" onClick={onForecast} className={`${ghostButtonClass} w-full`}>
+                <button
+                  type="button"
+                  onClick={onForecast}
+                  title={locked ? t('authRequiredBadge') : undefined}
+                  className={`${ghostButtonClass} w-full`}
+                >
                   <CalendarDays size={16} className="text-[var(--accent)]" /> {t('forecastNav')}
+                  {locked && <Lock size={13} className="text-[var(--muted)]" aria-hidden="true" />}
                 </button>
-                <button type="button" onClick={onLurePicker} className={`${ghostButtonClass} w-full`}>
+                <button
+                  type="button"
+                  onClick={onLurePicker}
+                  title={locked ? t('authRequiredBadge') : undefined}
+                  className={`${ghostButtonClass} w-full`}
+                >
                   <Sparkles size={16} className="text-[var(--accent)]" /> {t('lurePickerNav')}
+                  {locked && <Lock size={13} className="text-[var(--muted)]" aria-hidden="true" />}
                 </button>
                 <button
                   type="button"
@@ -455,7 +479,7 @@ export function HomePage({
             <p className="mt-4 text-[15px] leading-7 text-[var(--ink-2)]">{t('categoriesText')}</p>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {categoryCards.map(({ id, descKey }) => {
               const label = categoryLabelById.get(id) ?? id;
               const count = products.filter((product) => product.categoryId === id).length;
@@ -465,7 +489,7 @@ export function HomePage({
                   key={id}
                   type="button"
                   onClick={() => onCategoryCatalog(id)}
-                  className="group relative flex min-h-[230px] flex-col justify-end overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-3)] text-left transition duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:shadow-[0_22px_46px_-20px_var(--glow)] sm:min-h-[250px]"
+                  className="group relative flex min-h-[190px] flex-col justify-end overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-3)] text-left transition duration-300 hover:-translate-y-1 hover:border-[var(--accent-border)] hover:shadow-[0_22px_46px_-20px_var(--glow)] sm:min-h-[250px]"
                 >
                   {cover && (
                     <img
@@ -483,10 +507,10 @@ export function HomePage({
                   >
                     {count}
                   </span>
-                  <span className="relative block p-4 sm:p-5">
-                    <span className="block font-display text-lg font-bold leading-tight text-white">{label}</span>
-                    <span className="mt-1.5 block text-xs leading-5 text-white/70">{t(descKey)}</span>
-                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.06em] text-[var(--accent)]">
+                  <span className="relative block p-3.5 sm:p-5">
+                    <span className="block font-display text-base font-bold leading-tight text-white sm:text-lg">{label}</span>
+                    <span className="mt-1 line-clamp-2 text-[11px] leading-4 text-white/70 sm:mt-1.5 sm:text-xs sm:leading-5">{t(descKey)}</span>
+                    <span className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--accent)] sm:mt-3 sm:text-xs">
                       {t('browseCategory')}
                       <ArrowRight size={14} className="transition duration-200 group-hover:translate-x-0.5" />
                     </span>
@@ -617,45 +641,47 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Delivery */}
-      <section id="delivery" className="scroll-mt-24 border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
-        <div className="container-wide grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <p className="eyebrow">{t('delivery')}</p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
-              {t('fastDelivery')}
-            </h2>
-            <p className="mt-4 max-w-md text-[15px] leading-7 text-[var(--ink-2)]">{t('sendToday')}</p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-2)]">
-                <CreditCard size={14} className="text-[var(--accent)]" /> {t('cashOnDelivery')}
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-2)]">
-                <ShieldCheck size={14} className="text-[var(--accent)]" /> {t('onlinePayment')}
-              </span>
+      {/* Delivery — visible to signed-in users only */}
+      {!locked && (
+        <section id="delivery" className="scroll-mt-24 border-t border-[var(--border)] bg-[var(--surface)] py-14 sm:py-20">
+          <div className="container-wide grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="eyebrow">{t('delivery')}</p>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+                {t('fastDelivery')}
+              </h2>
+              <p className="mt-4 max-w-md text-[15px] leading-7 text-[var(--ink-2)]">{t('sendToday')}</p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-2)]">
+                  <CreditCard size={14} className="text-[var(--accent)]" /> {t('cashOnDelivery')}
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-2)]">
+                  <ShieldCheck size={14} className="text-[var(--accent)]" /> {t('onlinePayment')}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
+              {deliveryMethods.map(({ icon: Icon, label }, index) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 transition duration-200 hover:border-[var(--accent-border)] hover:shadow-[0_18px_40px_-24px_var(--glow)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Icon size={19} />
+                    </span>
+                    <span className="font-display text-xs font-bold text-[var(--muted)]">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <p className="mt-5 font-display text-sm font-bold leading-snug text-[var(--ink)]">{label}</p>
+                </div>
+              ))}
             </div>
           </div>
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            {deliveryMethods.map(({ icon: Icon, label }, index) => (
-              <div
-                key={label}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 transition duration-200 hover:border-[var(--accent-border)] hover:shadow-[0_18px_40px_-24px_var(--glow)]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
-                    <Icon size={19} />
-                  </span>
-                  <span className="font-display text-xs font-bold text-[var(--muted)]">
-                    0{index + 1}
-                  </span>
-                </div>
-                <p className="mt-5 font-display text-sm font-bold leading-snug text-[var(--ink)]">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Own brands */}
       <section className="border-t border-[var(--border)] py-14 sm:py-20">
@@ -719,8 +745,13 @@ export function HomePage({
               <button onClick={onCatalog} className={primaryButtonClass}>
                 {t('goCatalog')} <ArrowRight size={17} />
               </button>
-              <button onClick={() => scrollToId('delivery')} className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] px-5 py-3.5 text-sm font-bold text-[var(--ink)] transition duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)]">
+              <button
+                onClick={onDelivery}
+                title={locked ? t('authRequiredBadge') : undefined}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] px-5 py-3.5 text-sm font-bold text-[var(--ink)] transition duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--surface-2)] hover:text-[var(--accent)]"
+              >
                 {t('delivery')}
+                {locked && <Lock size={14} className="text-[var(--muted)]" aria-hidden="true" />}
               </button>
             </div>
           </div>

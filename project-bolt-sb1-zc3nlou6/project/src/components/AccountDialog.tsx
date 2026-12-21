@@ -4,6 +4,7 @@ import {
   Check,
   Heart,
   Link2,
+  Lock,
   LogOut,
   Scale,
   ShieldCheck,
@@ -28,6 +29,8 @@ type AccountDialogProps = {
   favoritesCount: number;
   cartCount: number;
   compareCount: number;
+  /** Set when the dialog was opened because a registration-only feature was requested. */
+  prompt?: 'features' | 'delivery' | null;
   onLink: (account: LinkedAccount) => void;
   onUnlink: () => void;
 };
@@ -49,6 +52,7 @@ export function AccountDialog({
   favoritesCount,
   cartCount,
   compareCount,
+  prompt = null,
   onLink,
   onUnlink,
 }: AccountDialogProps) {
@@ -211,18 +215,38 @@ export function AccountDialog({
         ) : (
           <div>
             <p className="eyebrow flex items-center gap-2">
-              <Link2 size={13} className="text-[var(--accent)]" /> {t('account')}
+              {prompt ? (
+                <Lock size={13} className="text-[var(--accent)]" />
+              ) : (
+                <Link2 size={13} className="text-[var(--accent)]" />
+              )}
+              {prompt ? t('authRequiredBadge') : t('account')}
             </p>
             <h2
               id="account-dialog-title"
               className="mt-2 pr-10 font-display text-3xl font-bold tracking-[-0.03em] text-[var(--ink)]"
             >
-              {t('accountTitle')}
+              {prompt === 'delivery'
+                ? t('deliveryAuthTitle')
+                : prompt === 'features'
+                  ? t('authRequiredTitle')
+                  : t('accountTitle')}
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[var(--ink-2)]">{t('accountText')}</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--ink-2)]">
+              {prompt === 'delivery'
+                ? t('deliveryAuthText')
+                : prompt === 'features'
+                  ? t('authRequiredText')
+                  : t('accountText')}
+            </p>
 
             <ul className="mt-5 space-y-2.5">
-              {(['accountBenefitFavorites', 'accountBenefitCart', 'accountBenefitCheckout'] as const).map((key) => (
+              {(prompt === 'delivery'
+                ? (['deliveryAuthBenefitMethods', 'deliveryAuthBenefitPayment', 'deliveryAuthBenefitFree'] as const)
+                : prompt === 'features'
+                  ? (['authRequiredBenefitMap', 'authRequiredBenefitForecast', 'authRequiredBenefitLure'] as const)
+                  : (['accountBenefitFavorites', 'accountBenefitCart', 'accountBenefitCheckout'] as const)
+              ).map((key) => (
                 <li key={key} className="flex items-start gap-2.5 text-sm leading-5 text-[var(--ink-2)]">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft-2)] text-[var(--accent)]">
                     <Check size={12} />

@@ -52,7 +52,7 @@ export function ProductCard({
             </span>
           )}
           {product.isOwnBrand && (
-            <span className="absolute right-3 top-14 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/60 px-2 py-1 text-[9.5px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+            <span className="absolute right-3 top-[58px] inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/60 px-2 py-1 text-[9.5px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-sm sm:top-14">
               <BadgeCheck size={11} className="text-[var(--accent)]" /> {t('ownBrand')}
             </span>
           )}
@@ -68,7 +68,7 @@ export function ProductCard({
             aria-pressed={favorited}
             title={favoriteTitle}
             aria-label={`${favoriteTitle}: ${product.name}`}
-            className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition duration-200 ${
+            className={`absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition duration-200 sm:h-9 sm:w-9 ${
               favorited
                 ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[0_0_18px_var(--glow)]'
                 : 'border-white/15 bg-black/60 text-white hover:border-[var(--accent-border)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]'
@@ -88,7 +88,7 @@ export function ProductCard({
             disabled={compareLocked}
             title={compareTitle}
             aria-label={`${compareTitle}: ${product.name}`}
-            className={`absolute bottom-3 left-3 z-10 inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[10.5px] font-bold uppercase tracking-[0.05em] backdrop-blur-sm transition duration-200 sm:h-9 sm:px-3 ${
+            className={`absolute bottom-3 left-3 z-10 inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border px-0 text-[10.5px] font-bold uppercase tracking-[0.05em] backdrop-blur-sm transition duration-200 sm:h-9 sm:w-auto sm:px-3 ${
               compared
                 ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[0_0_18px_var(--glow)]'
                 : compareLocked
@@ -102,7 +102,7 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="mb-2 flex items-center justify-between gap-2">
           <p className="truncate text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--muted)] sm:text-[10.5px]">
             {product.category}
@@ -114,7 +114,7 @@ export function ProductCard({
         </div>
 
         <button
-          className="text-left font-display text-[14.5px] font-bold leading-snug text-[var(--ink)] transition group-hover:text-[var(--accent)] sm:text-[16px]"
+          className="text-left font-display text-[15px] font-bold leading-snug text-[var(--ink)] transition group-hover:text-[var(--accent)] sm:text-base"
           onClick={() => onOpen(product)}
         >
           {product.name}
@@ -125,7 +125,7 @@ export function ProductCard({
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-x-2 gap-y-2 pt-4">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-display text-[15px] font-bold text-[var(--ink)] sm:text-lg">
+            <span className="font-display text-base font-bold text-[var(--ink)] sm:text-lg">
               {currency(product.price)}
             </span>
             {product.oldPrice && (
@@ -136,7 +136,7 @@ export function ProductCard({
           </div>
           <button
             onClick={() => onAdd(product)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] transition duration-200 hover:bg-[var(--accent-hover)] hover:shadow-[0_0_22px_var(--glow)] sm:h-10 sm:w-10"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] transition duration-200 hover:bg-[var(--accent-hover)] hover:shadow-[0_0_22px_var(--glow)]"
             aria-label={`${t('addToCart')}: ${product.name}`}
           >
             <Plus size={18} strokeWidth={2.6} />
